@@ -1,6 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import { Icon } from 'astro-icon/components';
+import AiDemo from '~/components/widgets/AiDemo.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import { plugins } from '~/docs/plugins';
 import '~/assets/styles/marketing.css';
@@ -95,6 +96,8 @@ const features = [
         <p class="stage-caption"><span>THE PLACES YOU WANT TO REMEMBER.</span><span>ALL IN ONE PLACE</span></p>
       </div>
     </section>
+
+    <AiDemo />
 
     <section class="intro-section wrap">
       <div><p class="eyebrow">YOUR LIBRARY</p><h2>Keep the places.<br />Keep the details.</h2></div>

@@ -1,0 +1,678 @@
+---
+const scenes = [
+  {
+    title: 'Save a place',
+    prompt: 'Add Maison Sureau in Brussels to my Placard.',
+    action: 'Searching places and saving your selection',
+    reply: 'Found Maison Sureau in Brussels. Saved it to your library.',
+    eyebrow: 'JUST ADDED',
+    name: 'Maison Sureau',
+    detail: 'Brussels, Belgium',
+    kind: 'Restaurant',
+    rows: ['In your library', 'Ready for your next visit'],
+    result: 'Saved to Placard',
+  },
+  {
+    title: 'Read a menu',
+    prompt: 'Use this menu photo to fill the menu for Maison Sureau.',
+    action: 'Reading your photo and saving the menu',
+    reply: 'Saved two dishes and their prices from your photo.',
+    eyebrow: 'DINNER MENU',
+    name: 'Maison Sureau',
+    detail: 'Brussels, Belgium',
+    kind: 'Menu',
+    rows: ['Roasted pumpkin · €18', 'Mushroom risotto · €24'],
+    result: 'Menu saved to Placard',
+    attachment: true,
+  },
+  {
+    title: 'Pick a spot',
+    prompt: 'Recommend a restaurant from my want-to-go list in Brussels.',
+    action: 'Checking your saved places and menus',
+    reply: 'Try Maison Sureau. You saved it as want to go, and its menu includes mushroom risotto.',
+    eyebrow: 'YOUR NEXT STOP',
+    name: 'Maison Sureau',
+    detail: 'Brussels, Belgium',
+    kind: 'Want to go',
+    rows: ['On your want-to-go list', 'Mushroom risotto on the menu'],
+    result: 'From your saved places',
+  },
+];
+---
+
+<section id="ai-mcp" class="ai-section">
+  <div class="ai-intro">
+    <div>
+      <p class="ai-kicker"><span></span> YOUR PLACES + AI</p>
+      <h2>Your places.<br /><em>Your assistant.</em></h2>
+    </div>
+    <div class="ai-copy">
+      <p>
+        Give your AI assistant a little local knowledge. Connect it to Placard with MCP and put your saved places to
+        work.
+      </p>
+      <a href="/docs/mcp">Connect your assistant <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <placard-ai-demo class="ai-demo">
+    <div class="demo-topline">
+      <div>
+        <span class="demo-label">SEE IT IN ACTION</span><span class="demo-note"
+          >Illustrative demo · fictional places</span
+        >
+      </div>
+      <div class="demo-controls" hidden>
+        <button type="button" data-play>Play</button><button type="button" data-replay>Replay ↻</button>
+      </div>
+    </div>
+    <nav class="scene-selector" aria-label="Demo scenarios">
+      {
+        scenes.map((scene, index) => (
+          <a href={`#ai-scene-${index}`} data-scene={index}>
+            <span>0{index + 1}</span> {scene.title}
+          </a>
+        ))
+      }
+    </nav>
+    {
+      scenes.map((scene, index) => (
+        <article id={`ai-scene-${index}`} class="demo-scene" data-panel={index}>
+          <div class="chat-panel">
+            <div class="panel-header">
+              <>
+                <span>
+                  <i /> ASSISTANT
+                </span>
+                <span>EXAMPLE CHAT</span>
+              </>
+            </div>
+            <div class="chat-content">
+              <p class="message-label">YOU</p>
+              <div class="user-message">{scene.prompt}</div>
+              {scene.attachment && (
+                <div class="attachment">
+                  <img src="/menu-demo.svg" alt="" width="56" height="34" />
+                  <div>
+                    <strong> dinner-menu.svg</strong>
+                    <small>Menu photo attached</small>
+                  </div>
+                </div>
+              )}
+              <div class="tool-activity demo-motion">
+                <>
+                  <span class="tool-icon">✳︎</span>
+                  <div>
+                    <>
+                      <strong>Placard MCP</strong>
+                      <small>{scene.action}</small>
+                    </>
+                  </div>
+                  <span class="tool-check">✓</span>
+                </>
+              </div>
+              <p class="message-label assistant-label">ASSISTANT</p>
+              <p class="assistant-message demo-motion">{scene.reply}</p>
+            </div>
+            <div class="chat-footer">
+              <>
+                <span>Ask about your places...</span>
+                <span aria-hidden="true">↑</span>
+              </>
+            </div>
+          </div>
+          <div class="bridge" aria-label="Connected via MCP">
+            <>
+              <span />
+              <b>✳︎</b>
+              <small>
+                MCP
+                <br />
+                CONNECTED
+              </small>
+              <span />
+            </>
+          </div>
+          <div class="result-panel">
+            <div class="result-heading">
+              <>
+                <span>YOUR PLACARD</span>
+                <span>↗</span>
+              </>
+            </div>
+            <div class="place-card demo-motion">
+              <div class="place-art">
+                <>
+                  <span>✳︎</span>
+                  <span>
+                    PLACARD
+                    <br />
+                    PLACES
+                  </span>
+                </>
+              </div>
+              <div class="place-body">
+                <p class="place-eyebrow">{scene.eyebrow}</p>
+                <h3>{scene.name}</h3>
+                <p class="place-detail">⌖ &nbsp;{scene.detail}</p>
+                <span class="place-kind">{scene.kind}</span>
+                <div class="place-rows">
+                  {scene.rows.map((row) => (
+                    <p>
+                      <span>↗</span>
+                      {row}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <p class="result-status">
+              <span>✓</span> {scene.result}
+            </p>
+          </div>
+        </article>
+      ))
+    }
+  </placard-ai-demo>
+  <p class="ai-footnote">
+    Your assistant processes the information you share with it. Menu actions require the menus plugin and its MCP tools
+    to be enabled.
+  </p>
+</section>
+
+<style>
+  .ai-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 24px;
+    color: #302b27;
+  }
+  .ai-intro {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 42px;
+  }
+  .ai-kicker,
+  .demo-label,
+  .panel-header,
+  .result-heading,
+  .message-label,
+  .place-eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+  }
+  .ai-kicker {
+    color: #a94f38;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 22px;
+  }
+  .ai-kicker span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #bd5d43;
+  }
+  .ai-intro h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(3.7rem, 7.5vw, 6.7rem);
+    line-height: 0.92;
+    letter-spacing: -0.065em;
+    font-weight: 500;
+    margin: 0;
+  }
+  .ai-intro h2 em {
+    color: #b8583e;
+    font-weight: 400;
+  }
+  .ai-copy {
+    max-width: 350px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #6d635b;
+  }
+  .ai-copy a {
+    display: inline-flex;
+    gap: 25px;
+    margin-top: 22px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #b8583e;
+    color: #a94f38;
+    font-weight: 700;
+  }
+  .ai-demo {
+    display: block;
+    border: 1px solid #e0d7c9;
+    border-radius: 20px;
+    background: #f1ece3;
+    padding: 22px;
+  }
+  .demo-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 0 3px 18px;
+  }
+  .demo-label {
+    color: #a54f39;
+  }
+  .demo-note {
+    margin-left: 14px;
+    color: #93887c;
+    font-size: 11px;
+  }
+  .demo-controls {
+    display: flex;
+    gap: 14px;
+    color: #74685e;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .demo-controls[hidden] {
+    display: none;
+  }
+  .demo-controls button:hover,
+  .demo-controls button:focus-visible {
+    color: #a94f38;
+    text-decoration: underline;
+  }
+  .scene-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+  .scene-selector a {
+    border: 1px solid #d9cfc2;
+    border-radius: 7px;
+    padding: 10px 14px;
+    background: #f9f6f0;
+    color: #71665d;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .scene-selector a span {
+    color: #b9a99c;
+    margin-right: 6px;
+  }
+  .scene-selector a[aria-current='true'] {
+    background: #b8583e;
+    color: white;
+    border-color: #b8583e;
+  }
+  .scene-selector a[aria-current='true'] span {
+    color: #f3c5b7;
+  }
+  .demo-scene {
+    display: grid;
+    grid-template-columns: 1fr 84px 0.8fr;
+    align-items: center;
+  }
+  .demo-scene[hidden] {
+    display: none;
+  }
+  .chat-panel {
+    min-height: 410px;
+    border-radius: 13px;
+    background: #292a28;
+    color: #f9f4ec;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 15px 30px #594a3b18;
+  }
+  .panel-header,
+  .result-heading {
+    display: flex;
+    justify-content: space-between;
+    color: #a9a59c;
+  }
+  .panel-header i {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c97154;
+    margin-right: 6px;
+  }
+  .chat-content {
+    flex: 1;
+    padding: 32px 5px 20px;
+  }
+  .message-label {
+    color: #aaa49a;
+    margin-bottom: 9px;
+  }
+  .user-message {
+    background: #484841;
+    border-radius: 3px 12px 12px 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .attachment {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    color: #e8dfd1;
+    font-size: 12px;
+  }
+  .attachment img {
+    width: 56px;
+    height: 34px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  .attachment small,
+  .tool-activity small {
+    display: block;
+    color: #aaa49a;
+    font-size: 11px;
+    margin-top: 3px;
+  }
+  .tool-activity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 22px 0;
+    color: #eee8df;
+    font-size: 12px;
+  }
+  .tool-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #82604e;
+    border-radius: 8px;
+    color: #e18c70;
+    font-size: 18px;
+  }
+  .tool-check {
+    margin-left: auto;
+    color: #a9c79c;
+  }
+  .assistant-label {
+    margin-top: 8px;
+  }
+  .assistant-message {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #e9e3da;
+  }
+  .chat-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #5c5b54;
+    border-radius: 8px;
+    padding: 9px 10px 9px 14px;
+    font-size: 12px;
+    color: #a6a096;
+  }
+  .chat-footer span:last-child {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 5px;
+    background: #bd694e;
+    color: white;
+    font-size: 16px;
+  }
+  .bridge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #a79a8d;
+  }
+  .bridge > span {
+    width: 1px;
+    height: 33px;
+    background: #cfc2b4;
+  }
+  .bridge b {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #d6c7b7;
+    border-radius: 50%;
+    color: #b8583e;
+    background: #f8f4ed;
+    font-size: 19px;
+  }
+  .bridge small {
+    margin: 7px 0;
+    text-align: center;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+  }
+  .result-panel {
+    padding: 12px 15px;
+  }
+  .result-heading {
+    color: #9d8f80;
+    margin-bottom: 18px;
+  }
+  .place-card {
+    overflow: hidden;
+    border: 1px solid #e4dbce;
+    border-radius: 10px;
+    background: #fffdf9;
+    box-shadow: 0 10px 25px #594a3b12;
+  }
+  .place-art {
+    height: 100px;
+    background: #c16c50;
+    color: #f8e5d8;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    padding: 15px;
+  }
+  .place-art span:first-child {
+    font-size: 66px;
+    line-height: 0.8;
+    font-family: Georgia, serif;
+  }
+  .place-art span:last-child {
+    text-align: right;
+    font-size: 9px;
+    line-height: 1.4;
+    letter-spacing: 0.15em;
+    font-weight: 800;
+  }
+  .place-body {
+    padding: 18px;
+  }
+  .place-eyebrow {
+    color: #b8583e;
+  }
+  .place-body h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    line-height: 1.1;
+    margin: 8px 0;
+  }
+  .place-detail {
+    color: #928779;
+    font-size: 12px;
+  }
+  .place-kind {
+    display: inline-block;
+    margin-top: 14px;
+    border-radius: 4px;
+    background: #f3e7dc;
+    padding: 5px 8px;
+    color: #a2543e;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .place-rows {
+    margin-top: 16px;
+    border-top: 1px solid #eee6db;
+  }
+  .place-rows p {
+    padding-top: 10px;
+    color: #6f655a;
+    font-size: 12px;
+  }
+  .place-rows span {
+    color: #bd694e;
+    margin-right: 9px;
+  }
+  .result-status {
+    margin-top: 15px;
+    color: #6d7e61;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .result-status span {
+    display: inline-grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #dfe8d9;
+  }
+  .ai-footnote {
+    max-width: 750px;
+    margin-top: 18px;
+    color: #8b8074;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    placard-ai-demo[data-animate] .demo-motion {
+      animation: demo-enter 0.6s both;
+    }
+    placard-ai-demo[data-animate] .assistant-message {
+      animation-delay: 0.4s;
+    }
+    placard-ai-demo[data-animate] .place-card {
+      animation-delay: 0.7s;
+    }
+    placard-ai-demo[data-paused] .demo-motion {
+      animation-play-state: paused;
+    }
+    @keyframes demo-enter {
+      from {
+        opacity: 0.45;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .demo-controls {
+      display: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .ai-section {
+      padding: 70px 18px;
+    }
+    .ai-intro {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .ai-demo {
+      padding: 14px;
+    }
+    .demo-note {
+      display: block;
+      margin: 5px 0 0;
+    }
+    .demo-scene {
+      grid-template-columns: 1fr;
+    }
+    .bridge {
+      flex-direction: row;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+    }
+    .bridge > span {
+      width: 30px;
+      height: 1px;
+    }
+    .bridge small {
+      margin: 0;
+    }
+    .result-panel {
+      padding: 8px 0;
+    }
+    .chat-panel {
+      min-height: 380px;
+    }
+  }
+</style>
+<script>
+  class PlacardAiDemo extends HTMLElement {
+    connectedCallback() {
+      const panels = [...this.querySelectorAll<HTMLElement>('[data-panel]')];
+      const links = [...this.querySelectorAll<HTMLAnchorElement>('[data-scene]')];
+      const play = this.querySelector<HTMLButtonElement>('[data-play]');
+      const controls = this.querySelector<HTMLElement>('.demo-controls');
+      if (!play || !controls) return;
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let state: 'finished' | 'playing' | 'paused' = 'finished';
+      const show = (index: number) => {
+        panels.forEach((panel, i) => {
+          panel.hidden = i !== index;
+        });
+        links.forEach((link, i) => {
+          if (i === index) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      };
+      const replay = () => {
+        this.removeAttribute('data-animate');
+        this.removeAttribute('data-paused');
+        state = 'playing';
+        play.textContent = 'Pause';
+        if (!reducedMotion.matches)
+          requestAnimationFrame(() => requestAnimationFrame(() => this.setAttribute('data-animate', '')));
+      };
+      links.forEach((link, index) =>
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          show(index);
+          replay();
+        })
+      );
+      play.addEventListener('click', () => {
+        if (state === 'finished') {
+          replay();
+          return;
+        }
+        state = state === 'playing' ? 'paused' : 'playing';
+        this.toggleAttribute('data-paused', state === 'paused');
+        play.textContent = state === 'paused' ? 'Play' : 'Pause';
+      });
+      this.querySelector('[data-replay]')?.addEventListener('click', replay);
+      this.addEventListener('animationend', (event) => {
+        if (event.target instanceof HTMLElement && event.target.classList.contains('place-card')) {
+          state = 'finished';
+          play.textContent = 'Play';
+        }
+      });
+      show(0);
+      controls.hidden = reducedMotion.matches;
+    }
+  }
+  if (!customElements.get('placard-ai-demo')) customElements.define('placard-ai-demo', PlacardAiDemo);
+</script>

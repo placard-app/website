@@ -2,6 +2,7 @@ import type { CallToAction } from '~/types';
 
 export const headerData = {
   links: [
+    { text: 'AI & MCP', href: '/#ai-mcp' },
     { text: 'Modules', href: '/plugins' },
     { text: 'Documentation', href: '/docs' },
   ],
