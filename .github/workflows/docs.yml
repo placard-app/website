@@ -20,13 +20,22 @@ jobs:
       - run: node scripts/sync-docs.mjs
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Select documentation paths
+        id: docs-paths
+        run: |
+          {
+            echo 'paths<<EOF'
+            echo 'src/docs/content'
+            echo 'src/docs/source.json'
+            if [[ -n "$(git ls-files --cached --others --exclude-standard -- public/docs-assets)" ]]; then
+              echo 'public/docs-assets'
+            fi
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
       - uses: peter-evans/create-pull-request@v7
         with:
           branch: automated/core-docs
           title: Refresh public documentation from core
           commit-message: Refresh pinned core documentation
           body: Review documentation changes against the currently shipped release before merging. The source commit is recorded in src/docs/source.json.
-          add-paths: |
-            src/docs/content
-            src/docs/source.json
-            public/docs-assets
+          add-paths: ${{ steps.docs-paths.outputs.paths }}
