@@ -4,10 +4,10 @@ What Placard’s importer expects from a Google Takeout of Maps saved places. An
 
 ## Export paths
 
-| Path                                   | Role                                   |
-| -------------------------------------- | -------------------------------------- |
+| Path | Role |
+| --- | --- |
 | `Maps (your places)/Saved Places.json` | Starred / “Your places” pins (GeoJSON) |
-| `Saved/<List name>.csv`                | Custom saved lists                     |
+| `Saved/<List name>.csv` | Custom saved lists |
 
 A Takeout may include either or both. Upload a zip or an extracted folder with this layout.
 
@@ -71,13 +71,13 @@ List file name (without `.csv`) becomes the Placard list name for kept entries.
 
 ## Matching strategy (after triage)
 
-| Signal                             | Confidence                        |
-| ---------------------------------- | --------------------------------- |
-| `cid=` from JSON URL               | High → Place Details / cid lookup |
-| `1s0x…:0x…` or `ftid=0x…:0x…`      | High → hex feature id             |
-| Name + lat/lng                     | Medium → nearby / text search     |
-| Name + address only                | Lower → text search               |
-| Unresolved (`[0,0]` / no location) | Manual review queue               |
+| Signal | Confidence |
+| --- | --- |
+| `cid=` from JSON URL | High → Place Details / cid lookup |
+| `1s0x…:0x…` or `ftid=0x…:0x…` | High → hex feature id |
+| Name + lat/lng | Medium → nearby / text search |
+| Name + address only | Lower → text search |
+| Unresolved (`[0,0]` / no location) | Manual review queue |
 
 During commit Placard groups rows with the same CID (including its hexadecimal representation in a feature ID). If the export supplies one unambiguous position, kept rows can share a single library place and retain all their list memberships. Conflicting positions require separate review. Review also lets you link a row to a saved place, search OpenStreetMap, or set its pin manually. Those actions work on earlier completed imports.
 

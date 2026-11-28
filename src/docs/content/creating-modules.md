@@ -8,12 +8,12 @@ Ship a **prebuilt zip** and upload it in **Settings → Module marketplace**. Se
 
 A minimal uploadable starter lives in the repo:
 
-|           |                                                                                                                                              |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Path      | [`packages/modules/skeleton/`](https://github.com/placard-app/core/blob/f2adeba78fbc17204569258044034eb8c0120840/packages/modules/skeleton/) |
-| Module id | `example.skeleton`                                                                                                                           |
-| Build     | `pnpm --filter @placard/module-skeleton build:zip`                                                                                           |
-| Zip       | `packages/modules/skeleton/dist/example.skeleton-0.1.0.zip`                                                                                  |
+| | |
+| --- | --- |
+| Path | [`packages/modules/skeleton/`](https://github.com/placard-app/core/blob/9c14ca0af37bf610e32ffdc8f070e06898a773c5/packages/modules/skeleton/) |
+| Module id | `example.skeleton` |
+| Build | `pnpm --filter @placard/module-skeleton build:zip` |
+| Zip | `packages/modules/skeleton/dist/example.skeleton-0.1.0.zip` |
 
 It exposes `GET /hello`, a small page, a CMD+K action (**Open Skeleton**), and MCP tool `skeleton_hello` so you can verify Marketplace + palette + MCP wiring before adding real behavior. Rename the id/paths when you turn it into a real module.
 
@@ -30,11 +30,11 @@ web/index.js         # browser ESM — export your page component(s)
 web/assets/…         # optional icon / cover
 ```
 
-| Piece    | Role                                                                          |
-| -------- | ----------------------------------------------------------------------------- |
+| Piece | Role |
+| --- | --- |
 | Manifest | Id, nav, permissions, entries, optional CMD+K actions, optional MCP tool list |
-| Server   | HTTP under `/api/m/<id>/*` and optional MCP tools                             |
-| Web      | Page at `/m/<id>` (export name from the manifest)                             |
+| Server | HTTP under `/api/m/<id>/*` and optional MCP tools |
+| Web | Page at `/m/<id>` (export name from the manifest) |
 
 No wheel ships inside the Placard image. For a real product module, mirror the **zip layout** of **`places.pick`** (or clone the skeleton), not a monorepo workspace package copy.
 

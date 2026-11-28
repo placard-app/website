@@ -4,7 +4,7 @@ Copy the block below into an agent prompt when you want it to **create or modify
 
 Human walkthrough: [creating-modules.md](/docs/creating-modules).
 
-```text
+````text
 You are building a Placard Marketplace module for a self-hosted Placard instance.
 
 ## Goal
@@ -83,4 +83,4 @@ export function createModule() {
 
 ## Out of scope
 Sandboxing, public npm registry install into Placard, private GitHub repos / PATs, pinning a non-latest Release, remote catalog URL, household-only gating in the manifest, compiling TS inside Docker.
-```
+````
