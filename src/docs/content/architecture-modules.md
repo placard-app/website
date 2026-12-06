@@ -12,18 +12,18 @@ Core HTTP API + MCP transport
 Places, lists, tags, media, auth
 ```
 
-| Layer       | Owns                                                                        |
-| ----------- | --------------------------------------------------------------------------- |
-| **Core**    | Accounts, library, search, enrichment, MCP transport + core tools, shell UI |
-| **Modules** | Specialized pages, `/api/m/<id>/*` HTTP, optional MCP tools                 |
+| Layer | Owns |
+| --- | --- |
+| **Core** | Accounts, library, search, enrichment, MCP transport + core tools, shell UI |
+| **Modules** | Specialized pages, `/api/m/<id>/*` HTTP, optional MCP tools |
 
 ## Install modes
 
-| Mode        | Who                 | How                                                                                                                             |
-| ----------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| **Bundled** | Official plugins    | Pinned builds of Pick, Board, Day Out, Menus, and Decide Together ship inactive; an administrator activates them in Marketplace |
-| **Upload**  | You / third parties | Prebuilt zip → Settings → Module marketplace                                                                                    |
-| **GitHub**  | You / third parties | Public repo URL → latest GitHub Release asset (`.placard-module` or `.zip`)                                                     |
+| Mode | Who | How |
+| --- | --- | --- |
+| **Bundled** | Official plugins | Pinned builds of Pick, Board, Day Out, Menus, and Decide Together ship inactive; an administrator activates them in Marketplace |
+| **Upload** | You / third parties | Prebuilt zip → Settings → Module marketplace |
+| **GitHub** | You / third parties | Public repo URL → latest GitHub Release asset (`.placard-module` or `.zip`) |
 
 GitHub installs always take the **latest** Release. The worker checks for newer releases on a configurable interval (default 24h; `0` disables). Admins can also **Check now** / **Update** in Marketplace. Private repos are not supported.
 
@@ -39,7 +39,7 @@ There is no “paste a package into MCP.” MCP discovers tools from **loaded mo
 
 ## Authoring
 
-- Skeleton zip starter: [`packages/modules/skeleton/`](https://github.com/placard-app/core/blob/f2adeba78fbc17204569258044034eb8c0120840/packages/modules/skeleton/)
+- Skeleton zip starter: [`packages/modules/skeleton/`](https://github.com/placard-app/core/blob/40e9d1f557063bab8d275c194d7f8a745e604f29/packages/modules/skeleton/)
 - Full wheel example: sibling repo `placard-places-pick` (`places.pick`)
 - Humans: [creating-modules.md](/docs/creating-modules)
 - Agents: [module-brief-for-ai.md](/docs/module-brief-for-ai)

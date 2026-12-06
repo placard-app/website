@@ -51,13 +51,13 @@ installers, use the manual Compose instructions below.
 
 The installer asks for:
 
-| Setting                | Default                                                                            |
-| ---------------------- | ---------------------------------------------------------------------------------- |
-| Installation directory | `./placard-app` (must not already exist)                                           |
-| Host port              | `3000`                                                                             |
-| HTTPS domain           | Empty — HTTP or an existing reverse proxy; enter a public domain for bundled HTTPS |
-| Public URL             | `http://localhost:<port>`                                                          |
-| Access                 | `local` — binds to `127.0.0.1`; `network` binds to `0.0.0.0`                       |
+| Setting | Default |
+| --- | --- |
+| Installation directory | `./placard-app` (must not already exist) |
+| Host port | `3000` |
+| HTTPS domain | Empty — HTTP or an existing reverse proxy; enter a public domain for bundled HTTPS |
+| Public URL | `http://localhost:<port>` |
+| Access | `local` — binds to `127.0.0.1`; `network` binds to `0.0.0.0` |
 
 With an HTTPS domain, the installer sets the public URL to `https://<domain>` and
 keeps the app's direct host port on loopback. Public URL and access prompts are skipped.
@@ -204,11 +204,11 @@ cp example.env .env
 
 Edit `.env` and set at least:
 
-| Variable             | Notes                                                                                                                                    |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `POSTGRES_PASSWORD`  | Database password — `openssl rand -hex 24`. Required; set it **before the first start** (the database volume keeps the initial password) |
-| `BETTER_AUTH_SECRET` | Session signing secret — `openssl rand -base64 32`                                                                                       |
-| `PUBLIC_URL`         | Exact URL users open (e.g. `https://placard.example.com` or `http://localhost:3000`)                                                     |
+| Variable | Notes |
+| --- | --- |
+| `POSTGRES_PASSWORD` | Database password — `openssl rand -hex 24`. Required; set it **before the first start** (the database volume keeps the initial password) |
+| `BETTER_AUTH_SECRET` | Session signing secret — `openssl rand -base64 32` |
+| `PUBLIC_URL` | Exact URL users open (e.g. `https://placard.example.com` or `http://localhost:3000`) |
 
 Both Compose files refuse to start if `POSTGRES_PASSWORD` or `BETTER_AUTH_SECRET` is unset or
 empty. Rotating `POSTGRES_PASSWORD` later requires changing the role inside Postgres (`ALTER ROLE`)
@@ -240,7 +240,7 @@ The first account to sign up becomes **admin**. Complete that sign-up before exp
 to the internet.
 
 Back up the database and media volume before installing plugins or upgrading. See
-[SECURITY.md](https://github.com/placard-app/core/blob/f2adeba78fbc17204569258044034eb8c0120840/SECURITY.md) for the plugin trust model.
+[SECURITY.md](https://github.com/placard-app/core/blob/40e9d1f557063bab8d275c194d7f8a745e604f29/SECURITY.md) for the plugin trust model.
 
 ### Upgrade
 
@@ -252,12 +252,12 @@ changes, migration startup, verification, and recovery after a failed upgrade.
 
 ## Image tags
 
-| Tag                 | Use                                                                |
-| ------------------- | ------------------------------------------------------------------ |
+| Tag | Use |
+| --- | --- |
 | Semver (`1.0.0`, …) | **Production** — what release `docker-compose.yml` pins by default |
-| `latest`            | Latest **stable** release (moved only by `v*` tags, not nightlies) |
-| `nightly`           | Experimental — tip of `main` after CI (see collapsible above)      |
-| `nightly-<sha>`     | Pin one nightly build                                              |
+| `latest` | Latest **stable** release (moved only by `v*` tags, not nightlies) |
+| `nightly` | Experimental — tip of `main` after CI (see collapsible above) |
+| `nightly-<sha>` | Pin one nightly build |
 
 ---
 
@@ -275,7 +275,7 @@ Volumes `pgdata` (database), `media`, and `modules` must persist across redeploy
 <details>
 <summary>Coolify with nightly compose</summary>
 
-Paste repo [`compose.ghcr.yaml`](https://github.com/placard-app/core/raw/f2adeba78fbc17204569258044034eb8c0120840/compose.ghcr.yaml) instead of the release file, and set env from [`.env.example`](https://github.com/placard-app/core/blob/f2adeba78fbc17204569258044034eb8c0120840/.env.example).
+Paste repo [`compose.ghcr.yaml`](https://github.com/placard-app/core/raw/40e9d1f557063bab8d275c194d7f8a745e604f29/compose.ghcr.yaml) instead of the release file, and set env from [`.env.example`](https://github.com/placard-app/core/blob/40e9d1f557063bab8d275c194d7f8a745e604f29/.env.example).
 
 </details>
 
@@ -293,7 +293,7 @@ Volumes `media` and `modules` must persist. MCP is same-origin at `/mcp`.
 <details>
 <summary>Dokploy with nightly compose</summary>
 
-Paste repo [`compose.ghcr.yaml`](https://github.com/placard-app/core/raw/f2adeba78fbc17204569258044034eb8c0120840/compose.ghcr.yaml) instead of the release file, and set env from [`.env.example`](https://github.com/placard-app/core/blob/f2adeba78fbc17204569258044034eb8c0120840/.env.example).
+Paste repo [`compose.ghcr.yaml`](https://github.com/placard-app/core/raw/40e9d1f557063bab8d275c194d7f8a745e604f29/compose.ghcr.yaml) instead of the release file, and set env from [`.env.example`](https://github.com/placard-app/core/blob/40e9d1f557063bab8d275c194d7f8a745e604f29/.env.example).
 
 </details>
 
@@ -320,7 +320,7 @@ scripted recovery path using an isolated fixture instance. See the
 
 ## Build from source (contributors)
 
-For forks and local image builds, use the repo [`compose.yaml`](https://github.com/placard-app/core/raw/f2adeba78fbc17204569258044034eb8c0120840/compose.yaml):
+For forks and local image builds, use the repo [`compose.yaml`](https://github.com/placard-app/core/raw/40e9d1f557063bab8d275c194d7f8a745e604f29/compose.yaml):
 
 ```sh
 git clone https://github.com/placard-app/core.git
@@ -331,7 +331,7 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-Day-to-day development: `aspire run` — see the [README](https://github.com/placard-app/core/blob/f2adeba78fbc17204569258044034eb8c0120840/README.md#develop).
+Day-to-day development: `aspire run` — see the [README](https://github.com/placard-app/core/blob/40e9d1f557063bab8d275c194d7f8a745e604f29/README.md#develop).
 
 ## Library export & MCP
 
