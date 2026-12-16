@@ -6,16 +6,16 @@ each place. Browse a collection that belongs to you.
 
 ## From saved places to a useful library
 
-| Your task                    | In Placard                                                                          |
-| ---------------------------- | ----------------------------------------------------------------------------------- |
-| Bring an existing collection | Upload Takeout, choose what to keep, then review uncertain matches                  |
-| Save somewhere new           | Drop a pin, or use Google search and map picking with an API key                    |
-| Find the right place         | Browse Near me, City, or All; filter by type, tags, lists, status, and opening time |
-| Remember why it matters      | Add notes, photos, custom fields, and want-to-go / been-there status                |
-| Share at home                | Invite members and selectively share places when household mode is enabled          |
-| Make a decision              | Install an optional Marketplace module such as a pick wheel                         |
-| Work with an agent           | Connect an MCP client using a personal access token                                 |
-| Take your data with you      | Export your library as JSON, GeoJSON, and media                                     |
+| Your task | In Placard |
+| --- | --- |
+| Bring an existing collection | Upload Takeout, choose what to keep, then review uncertain matches |
+| Save somewhere new | Drop a pin, or use Google search and map picking with an API key |
+| Find the right place | Browse Near me, City, or All; filter by type, tags, lists, status, and opening time |
+| Remember why it matters | Add notes, photos, custom fields, and want-to-go / been-there status |
+| Share at home | Invite members and selectively share places when household mode is enabled |
+| Make a decision | Install an optional Marketplace module such as a pick wheel |
+| Work with an agent | Connect an MCP client using a personal access token |
+| Take your data with you | Export your library as JSON, GeoJSON, and media |
 
 ## Private libraries, optional household sharing
 

@@ -69,6 +69,7 @@ First stable release, including the features introduced in 1.0.0-rc1.
 - Plugin uploads, GitHub installs, and update controls are grouped under Manage plugins
 - Empty libraries focus on importing or adding places
 
+
 ### Fixed
 
 - Installers fall back to exact release-asset API URLs when GitHub release downloads fail; the docs site serves verified installer copies to avoid the same failure on the initial download
@@ -98,6 +99,7 @@ First stable release, including the features introduced in 1.0.0-rc1.
 - Use accessible switches with explicit On/Off labels for module MCP access in module settings and the MCP page; disable the switches while saving
 
 [0.9.0]: https://github.com/placard-app/core/releases/tag/v0.9.0
+
 [0.2.8]: https://github.com/placard-app/core/releases/tag/v0.2.8
 
 ## [0.2.7] — 2026-11-02
@@ -156,7 +158,11 @@ First v0.1 release candidate after phases 0–10.
 - Instance disaster recovery is still `pg_dump` + volumes (documented); one-click backup UI is later
 
 [0.1.0]: https://github.com/placard-app/core/releases/tag/v0.1.0
+
 [1.0.0-rc1]: https://github.com/placard-app/core/releases/tag/v1.0.0-rc1
+
 [1.0.0]: https://github.com/placard-app/core/releases/tag/v1.0.0
+
 [1.0.2]: https://github.com/placard-app/core/releases/tag/v1.0.2
+
 [1.1.0]: https://github.com/placard-app/core/releases/tag/v1.1.0

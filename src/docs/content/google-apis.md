@@ -16,13 +16,13 @@ CRUD, Takeout triage, OSM pin-drop, and MCP work **without** a Google key. See [
 
 ## What the key unlocks
 
-| Feature                                           | Without key                                                 | With key                                                  |
-| ------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------- |
-| Add place by name                                 | OpenStreetMap search by name and area                       | Places Autocomplete (New), plus OpenStreetMap in Drop pin |
-| Click a POI on the Add map                        | OSM pin only                                                | Maps JavaScript + Place ID                                |
-| Enrichment (hours, phone, website, rating, cover) | Manual / empty                                              | Place Details (New) + photo media                         |
-| Takeout import matching                           | Exact identifiers, saved-place selection, and pin placement | Text Search / Details for Place IDs                       |
-| Open-now / pick-wheel filters on hours            | Only if you typed hours                                     | Hours from Google, computed locally                       |
+| Feature | Without key | With key |
+| --- | --- | --- |
+| Add place by name | OpenStreetMap search by name and area | Places Autocomplete (New), plus OpenStreetMap in Drop pin |
+| Click a POI on the Add map | OSM pin only | Maps JavaScript + Place ID |
+| Enrichment (hours, phone, website, rating, cover) | Manual / empty | Place Details (New) + photo media |
+| Takeout import matching | Exact identifiers, saved-place selection, and pin placement | Text Search / Details for Place IDs |
+| Open-now / pick-wheel filters on hours | Only if you typed hours | Hours from Google, computed locally |
 
 OpenStreetMap search uses Photon. A search sends the text you submit to the configured service. Takeout imports do not trigger Photon searches. The default public server is intended for moderate use and can be unavailable. For a private or larger installation, set `PLACARD_PHOTON_URL` to your Photon search endpoint (including `/api/`) and restart the app. [Photon hosting and usage](https://github.com/komoot/photon#demo-server)
 
@@ -46,11 +46,11 @@ You do **not** need the legacy Places API, Geocoding API, or Directions API for 
 
 ## Restrict the key (important)
 
-| Restriction                  | Recommendation                                                                                                                                                                                                                |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **API restrictions**         | Restrict key to **Places API (New)** and **Maps JavaScript API** only                                                                                                                                                         |
+| Restriction | Recommendation |
+| --- | --- |
+| **API restrictions** | Restrict key to **Places API (New)** and **Maps JavaScript API** only |
 | **Application restrictions** | Choose **None** for the shared key. Website restrictions block server-side Places calls, and server-IP restrictions block the browser map. Under **API restrictions**, choose **Restrict key** and select the two APIs above. |
-| **Quota**                    | Set a **daily quota cap** on Places (New) and Maps JavaScript so a runaway import cannot surprise-bill you                                                                                                                    |
+| **Quota** | Set a **daily quota cap** on Places (New) and Maps JavaScript so a runaway import cannot surprise-bill you |
 
 One key is intentional: the same value is used in the browser (map) and on the server (Places). Treat it like a secret that is also visible to signed-in users’ browsers — API + quota restrictions are the real guardrails.
 

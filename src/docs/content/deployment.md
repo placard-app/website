@@ -13,12 +13,13 @@ release assets and generate secrets automatically; local-only access is the defa
 Existing installs, upgrades, NAS panels, HTTPS, and reverse proxies remain managed
 through Compose and the instructions below.
 
-| Target                                | Status                                                             |
-| ------------------------------------- | ------------------------------------------------------------------ |
-| Docker Compose + GHCR image           | Primary                                                            |
-| Coolify / Dokploy / similar           | Same Compose file; map HTTPS to the `app` service on port **3000** |
-| NAS / Unraid / CasaOS                 | Use the Compose file and persistent volumes                        |
-| Reverse proxy (Caddy, Traefik, nginx) | Terminate TLS; forward to `PLACARD_PORT` (default 3000)            |
+
+| Target | Status |
+| --- | --- |
+| Docker Compose + GHCR image | Primary |
+| Coolify / Dokploy / similar | Same Compose file; map HTTPS to the `app` service on port **3000** |
+| NAS / Unraid / CasaOS | Use the Compose file and persistent volumes |
+| Reverse proxy (Caddy, Traefik, nginx) | Terminate TLS; forward to `PLACARD_PORT` (default 3000) |
 
 **Aspire** (`aspire run`) is for **local development** of the monorepo. Self-hosters never need the Aspire CLI — use the published image and [install.md](/docs/install).
 
@@ -33,15 +34,15 @@ Health: `$PUBLIC_URL/api/health`.
 
 ## Environment (high level)
 
-| Variable              | Required | Purpose                                     |
-| --------------------- | -------- | ------------------------------------------- |
-| `POSTGRES_PASSWORD`   | yes      | Database password                           |
-| `BETTER_AUTH_SECRET`  | yes      | Session signing (`openssl rand -base64 32`) |
-| `PUBLIC_URL`          | yes      | Exact public origin (auth and links)        |
-| `PLACARD_PORT`        | no       | Host port (default `3000`)                  |
-| `GOOGLE_MAPS_API_KEY` | no       | Places BYOK — or set in Settings            |
-| `MCP_ENABLED`         | no       | Default `true`                              |
-| `PLACARD_IMAGE`       | no       | Override image tag                          |
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `POSTGRES_PASSWORD` | yes | Database password |
+| `BETTER_AUTH_SECRET` | yes | Session signing (`openssl rand -base64 32`) |
+| `PUBLIC_URL` | yes | Exact public origin (auth and links) |
+| `PLACARD_PORT` | no | Host port (default `3000`) |
+| `GOOGLE_MAPS_API_KEY` | no | Places BYOK — or set in Settings |
+| `MCP_ENABLED` | no | Default `true` |
+| `PLACARD_IMAGE` | no | Override image tag |
 
 Full comments live in `example.env` / `.env.example`.
 

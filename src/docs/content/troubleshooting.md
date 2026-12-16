@@ -106,4 +106,4 @@ certificate. See [MCP](/docs/mcp) for authentication and transport details.
 Include the application version or image tag, deployment method, browser, steps to
 reproduce, and relevant redacted logs in a GitHub issue. Remove tokens, API keys,
 cookies, personal place data, and environment secrets. Report vulnerabilities using
-[the security policy](https://github.com/placard-app/core/blob/f2adeba78fbc17204569258044034eb8c0120840/SECURITY.md).
+[the security policy](https://github.com/placard-app/core/blob/a7272bb3e736f8a5b63f332b4616e89620a38d39/SECURITY.md).
